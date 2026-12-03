@@ -26,7 +26,7 @@ public class UserController {
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public UserResponseDTO create(@RequestBody UserCreateRequest userCreateRequest) {
-        return UserServices.create(userCreateRequest);
+        return userService.create(userCreateRequest);
     }
 
 
@@ -54,10 +54,10 @@ public class UserController {
         return userService.deleteById(id);
     }
 
-    @PostMapping
-    public User insert(@RequestBody User user) {
-
-        return userService.insert(user);
-    }
+//    @PostMapping
+//    public User insert(@RequestBody User user) {
+//
+//        return userService.insert(user);
+//    }
 
 }

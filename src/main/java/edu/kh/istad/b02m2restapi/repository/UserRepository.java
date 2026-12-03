@@ -5,11 +5,12 @@ import edu.kh.istad.b02m2restapi.model.User;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.Optional;
 
 
 public interface UserRepository extends JpaRepository<User, UUID>{
 
-    List<User> id(UUID id);
+//    Optional<User> findAllByUsernameAndisActive(String username, Boolean isActive);
 }
 
 

@@ -3,6 +3,7 @@ package edu.kh.istad.b02m2restapi.service.impl;
 import edu.kh.istad.b02m2restapi.Mapper.UserMapper;
 import edu.kh.istad.b02m2restapi.dto.UserCreateRequest;
 import edu.kh.istad.b02m2restapi.dto.UserResponseDTO;
+import edu.kh.istad.b02m2restapi.dto.UserUpdateRequest;
 import edu.kh.istad.b02m2restapi.model.User;
 import edu.kh.istad.b02m2restapi.repository.UserRepository;
 import edu.kh.istad.b02m2restapi.service.UserServices;
@@ -26,16 +27,21 @@ public class UserServiceImpl implements UserServices {
     private final UserRepository userRepository;
     private final UserMapper userMapper;
 
+//    @Override
+//    public UserResponseDTO updateById(UUID id, UserUpdateRequest userUpdateRequest){
+//
+//        User updateUser =  userRepository.findById(id)
+//                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+//
+//
+//
+//    }
+
+
     @Override
-    public UserResponseDTO updateById(UUID id, UserUpdateRequest userUpdateRequest){
-
-        User updateUser =  userRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
-
-
-
+    public UserResponseDTO updateById(UUID id, UserUpdateRequest userUpdateRequest) {
+        return null;
     }
-
 
     @Override
     public UserResponseDTO create(UserCreateRequest userCreateRequest) {
@@ -76,7 +82,8 @@ public class UserServiceImpl implements UserServices {
     public UserResponseDTO deleteById(UUID id) {
         return userRepository.findById(id)
                 .map(userMapper::mapUsertoUserResponse)
-                .orElse(null);
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "User not found"));
     }
 
     @Override

@@ -12,7 +12,7 @@ import java.util.UUID;
 
 @Component
 @Slf4j
-public class UserInitialization {
+public class    UserInitialization {
 
     private final UserRepository userRepository;
 
@@ -24,12 +24,30 @@ public class UserInitialization {
     void init() {
         log.info("Initializing User Data.....");
         User user1 = new User();
+        User user2 = new User();
+        User user3 = new User();
+        User user4 = new User();
+
         user1.setUsername("admin");
         user1.setName("John Doe");
-        user1.setPassword("Heyyyyy!!");
+        user1.setPassword("123!");
         user1.setIsActive(true);
-        if (userRepository.count() == 0) {
-            userRepository.save(user1);
-        }
+
+        user2.setUsername("client");
+        user2.setName("John Doey");
+        user2.setPassword("Hey32!!");
+        user2.setIsActive(true);
+
+        user3.setUsername("CEO");
+        user3.setName("Joe Doe");
+        user3.setPassword("yy!!");
+        user3.setIsActive(true);
+
+        user4.setUsername("VIP");
+        user4.setName("Johnny Doe");
+        user4.setPassword("Heyyyyy!!");
+        user4.setIsActive(true);
+
+
     }
 }
