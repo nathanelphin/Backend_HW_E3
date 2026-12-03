@@ -11,7 +11,10 @@ import java.util.UUID;
 
 public interface UserServices {
 
-    UserResponseDTO create(UserCreateRequest);
+
+    UserResponseDTO updateById(UUID id, UserUpdateRequest userUpdateRequest);
+
+    UserResponseDTO create(UserCreateRequest userCreateRequest);
 
     Page<UserResponseDTO> getAllWithPaging(int pageNumber, int pageSize);
 
