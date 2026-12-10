@@ -45,6 +45,11 @@ public class UserServiceImpl implements UserServices {
 
     @Override
     public UserResponseDTO create(UserCreateRequest userCreateRequest) {
+
+        if (userRepository.existsByUsername(userCreateRequest.username())) {
+        throw new ResponseStatusException(HttpStatus.CONFLICT, "Username already exists");
+        }
+
         User user = userMapper.mapUsertoUserResponse(userCreateRequest);
         user.setIsActive(true);
         User savedUser = userRepository.save(user);

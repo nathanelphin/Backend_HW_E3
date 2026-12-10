@@ -11,6 +11,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @Data
 @Entity
+@Builder
 @Table(name="y2m2_users")
 
 //User usrAdmin = new User(UUID.randomUUID(), "Administrator", "admin", "slickback", true);

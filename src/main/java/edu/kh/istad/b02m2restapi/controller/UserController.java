@@ -31,23 +31,23 @@ public class UserController {
 
 
     @GetMapping("/paging")
-    public Page<UserResponseDTO> getAllWithPaging(
-            @RequestParam int pageNumber,
-            @RequestParam int pageSize
-    ) {
-        return userService.getAllWithPaging(pageNumber, pageSize);
-    }
-    @GetMapping
-    public List<UserResponseDTO> getAll() {
-        return userService.getAll();
-    }
-
-
-    @GetMapping("/{id}")
-    public UserResponseDTO getById(@PathVariable UUID id) {
-
-        return userService.getById(id);
-    }
+//    public Page<UserResponseDTO> getAllWithPaging(
+//            @RequestParam int pageNumber,
+//            @RequestParam int pageSize
+//    ) {
+//        return userService.getAllWithPaging(pageNumber, pageSize);
+//    }
+//    @GetMapping
+//    public List<UserResponseDTO> getAll() {
+//        return userService.getAll();
+//    }
+//
+//
+//    @GetMapping("/{id}")
+//    public UserResponseDTO getById(@PathVariable UUID id) {
+//
+//        return userService.getById(id);
+//    }
 
     @DeleteMapping("/{id}")
     public UserResponseDTO deleteById(@PathVariable UUID id) {
