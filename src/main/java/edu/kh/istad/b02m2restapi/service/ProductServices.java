@@ -10,6 +10,8 @@ import java.util.UUID;
 
 public interface ProductServices {
 
+    List<Product> findAvailableProducts(boolean isAvailable, int quantity);
+
     List<Product> getAll();
 
     Product getById(Integer id);

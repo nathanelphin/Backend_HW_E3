@@ -3,6 +3,7 @@ package edu.kh.istad.b02m2restapi.controller;
 import edu.kh.istad.b02m2restapi.model.Product;
 import edu.kh.istad.b02m2restapi.service.ProductServices;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,6 +27,16 @@ public class ProductController {
     public Product getById(@PathVariable Integer id) {
 
         return productServices.getById(id);
+    }
+
+
+    @GetMapping("/available")
+    public ResponseEntity<List<Product>> getAvailableProducts(
+            @RequestParam(defaultValue = "true") boolean isAvailable,
+            @RequestParam(defaultValue = "10") int quantity
+    ) {
+        List<Product> products = productServices.findAvailableProducts(isAvailable, quantity);
+        return ResponseEntity.ok(products);
     }
 
     @DeleteMapping("/{id}")

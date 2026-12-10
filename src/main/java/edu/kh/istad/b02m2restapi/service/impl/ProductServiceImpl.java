@@ -18,6 +18,10 @@ public class ProductServiceImpl implements ProductServices {
 
     private final ProductRepository productRepository;
 
+    @Override
+    public List<Product> findAvailableProducts(boolean isAvailable, int quantity) {
+        return productRepository.findAvailableProducts(isAvailable, quantity);
+    }
 
     @Override
     public List<Product> getAll() {

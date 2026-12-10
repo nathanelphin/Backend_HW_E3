@@ -5,6 +5,8 @@ import edu.kh.istad.b02m2restapi.model.Product;
 import edu.kh.istad.b02m2restapi.service.CategoryServices;
 import edu.kh.istad.b02m2restapi.service.ProductServices;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,6 +20,17 @@ import java.util.UUID;
 public class CategoryController {
 
     private final CategoryServices categoryServices;
+
+    @GetMapping("/filter")
+    public ResponseEntity<List<Category>> filterCategories(
+            @RequestParam(defaultValue = "") String name,
+            @RequestParam(defaultValue = "ASC") Sort.Direction direction,
+            @RequestParam(defaultValue = "id,name") String[] sortBy
+    ) {
+        Sort sort = Sort.by(direction, sortBy);
+        List<Category> categories = categoryServices.filterCategories(name, sort);
+        return ResponseEntity.ok(categories);
+    }
 
     @GetMapping
     public List<Category> getAll() {

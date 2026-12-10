@@ -7,6 +7,7 @@ import edu.kh.istad.b02m2restapi.repository.ProductRepository;
 import edu.kh.istad.b02m2restapi.service.CategoryServices;
 import edu.kh.istad.b02m2restapi.service.ProductServices;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,6 +20,10 @@ public class CategoryServiceImpl implements CategoryServices {
 
     private final CategoryRepository categoryRepository;
 
+    @Override
+    public List<Category> filterCategories(String name, Sort sort) {
+        return categoryRepository.filterCategories(name, sort);
+    }
 
     @Override
     public List<Category> getAll() {
