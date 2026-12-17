@@ -1,27 +1,25 @@
 package edu.kh.istad.b02m2stockms.model;
 
-
+import edu.kh.istad.b02m2stockms.model.Product;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.Instant;
 import java.util.UUID;
 
-@AllArgsConstructor
+@Getter
+@Setter
 @NoArgsConstructor
-@Data
 @Entity
-@Table(name="inventories")
+@Table(name = "inventories")
 public class Inventory {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-
     @ManyToOne
     private Product product;
-
     @ManyToOne
     private Warehouse warehouse;
 
@@ -31,5 +29,4 @@ public class Inventory {
     @Column(nullable = false)
     private Instant createdAt;
     private Instant updatedAt;
-
 }
