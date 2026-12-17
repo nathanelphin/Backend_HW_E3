@@ -17,34 +17,34 @@ import java.util.Map;
 
 
 @RestControllerAdvice
-
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidationException(
             MethodArgumentNotValidException e
-    ){
-            List<Map<String, Object>> errors = new ArrayList<>();
-            e.getFieldErrors().forEach(fieldError -> {
+    ) {
+        List<Map<String, Object>> errors = new ArrayList<>();
+        e.getFieldErrors().forEach(fieldError -> {
             Map<String, Object> map = new HashMap<>();
             map.put("field", fieldError.getField());
             map.put("reason", fieldError.getDefaultMessage());
             errors.add(map);
-            });
+        });
 
-
-            ProblemDetail pd = ProblemDetail.forStatusAndDetail(
-                    e.getStatusCode(),
-                    "Request content is invalid!"
-            );
+        ProblemDetail pd = ProblemDetail.forStatusAndDetail(
+                e.getStatusCode(),
+                "Request content is invalid!"
+        );
         pd.setProperty("errors", errors);
 
-        return e.getBody();
+        return pd;
     }
 
     @ExceptionHandler(ResponseStatusException.class)
-    public ResponseEntity<?> handleResponseStatusException
-            (ResponseStatusException e) {
+    public ResponseEntity<?> handleResponseStatusException(
+            ResponseStatusException e
+    ) {
+
         RestErrorResponse<?> response = RestErrorResponse.builder()
                 .message("Business logic error, please check")
                 .status(e.getStatusCode().value())

@@ -1,10 +1,10 @@
 package edu.kh.istad.b02m2stockms.model;
 
 import jakarta.persistence.*;
-import kh.edu.istad.b02m2stockms.model.Supplier;
 import lombok.*;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @Getter
 @Setter
@@ -20,6 +20,10 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
+
+    @Column(nullable = false, unique = true, length = 60)
+    private String skuCode;
+
     @Column(length=100, nullable = false)
     private String name;
     @Column(columnDefinition = "TEXT")
@@ -40,6 +44,9 @@ public class Product {
 
     @ManyToOne
     private Supplier supplier;
+
+    @OneToMany(mappedBy = "product")
+    private List<Inventory> inventories;
 
 
 }

@@ -41,6 +41,7 @@ public class UserController {
     public List<UserResponseDTO> getAll() {
         return userService.getAll();
     }
+
 //    @GetMapping("/paging")
 //    public Page<UserResponseDTO> getAllWithPaging(
 //            @RequestParam int pageNumber,

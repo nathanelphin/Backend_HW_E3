@@ -1,17 +1,16 @@
 package edu.kh.istad.b02m2stockms.model;
 
-import edu.kh.istad.b02m2stockms.model.Product;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.Instant;
 import java.util.UUID;
 
 @Getter
 @Setter
+@AllArgsConstructor
 @NoArgsConstructor
+@Data
 @Entity
 @Table(name = "inventories")
 public class Inventory {

@@ -12,13 +12,13 @@ public interface ProductRepository extends JpaRepository<Product, Integer>{
 
 
 
-    @Query("""
-    SELECT p
-    FROM Product AS p
-    Where p.isAvailable = ?1 AND p.quantity > ?2
-""")
-    List<Product> findAvailableProducts(Boolean isAvailable,
-                                        Integer quantity);
+//    @Query("""
+//    SELECT p
+//    FROM Product AS p
+//    Where p.isAvailable = ?1 AND p.quantity > ?2
+//""")
+//    List<Product> findAvailableProducts(Boolean isAvailable,
+//                                        Integer quantity);
 }
 
 

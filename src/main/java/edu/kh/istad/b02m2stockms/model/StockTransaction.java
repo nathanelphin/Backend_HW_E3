@@ -2,16 +2,16 @@ package edu.kh.istad.b02m2stockms.model;
 
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.time.Instant;
 import java.util.UUID;
 
 @Getter
 @Setter
+@AllArgsConstructor
 @NoArgsConstructor
+@Data
 @Entity
 @Table(name = "stock_transaction")
 public class StockTransaction {
@@ -25,6 +25,12 @@ public class StockTransaction {
 
     @Column(nullable = false)
     private Integer quantity;
+
+    @Column(length = 150)
+    private String note;
+
+    @Column(length = 50)
+    private String reference;
 
     @Enumerated(EnumType.STRING)
     private StockTransactionType type;
