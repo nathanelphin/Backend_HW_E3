@@ -1,6 +1,7 @@
 package edu.kh.istad.b02m2stockms.model;
 
 import jakarta.persistence.*;
+import kh.edu.istad.b02m2stockms.model.Supplier;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -23,12 +24,16 @@ public class Product {
     private String name;
     @Column(columnDefinition = "TEXT")
     private String description;
+
     @Column(nullable = false)
-    private BigDecimal price;
-    @Column(nullable = false)
-    private int quantity;
+    private BigDecimal priceOut;
+
     @Column(nullable = false)
     private Boolean isAvailable;
+
+    private Integer alertQuantity;
+
+    private String unitOfMeasurement;
 
     @ManyToOne
     private Category category;
