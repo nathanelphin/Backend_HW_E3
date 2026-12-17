@@ -32,4 +32,9 @@ public class Product {
 
     @ManyToOne
     private Category category;
+
+    @ManyToOne
+    private Supplier supplier;
+
+
 }

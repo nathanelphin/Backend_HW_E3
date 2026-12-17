@@ -16,7 +16,7 @@ import java.util.UUID;
 @Table(name="suppliers")
 public class Supplier {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
     @Column(length=100, nullable = false, unique = true)
     private String name;
